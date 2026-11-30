@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GUA Partners Map</title>
+<title>GUA Members Map</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
       integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
@@ -102,7 +102,7 @@
 </style>
 </head>
 <body>
-<div id="map" role="region" aria-label="Map of Global University Academy partners and teaching locations"></div>
+<div id="map" role="region" aria-label="Map of Global University Academy member universities and teaching locations"></div>
 <div class="key" id="key"></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
@@ -111,7 +111,7 @@
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script>
 <script>
-// Partner universities: [name, place, lat, lng, website]
+// Member universities: [name, place, lat, lng, website]
 const MEMBERS = [
   ["Arizona State University", "Tempe, USA", 33.4242, -111.9281, "https://www.asu.edu"],
   ["Al Hussein Technical University", "Amman, Jordan", 31.9820, 35.8360, "https://htu.edu.jo/"],
@@ -247,7 +247,7 @@ const LOCATIONS = [
 ];
 
 const TYPES = {
-  member:   { label: "Partner universities", one: "Partner university" },
+  member:   { label: "Member universities", one: "Member university" },
   teaching: { label: "Teaching locations",   one: "Teaching location" },
 };
 

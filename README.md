@@ -1,6 +1,6 @@
 # GUA map
 
-An embeddable Leaflet map of the [Global University Academy](https://www.globaluniversityacademy.org/): partner universities and the teaching locations where courses are delivered.
+An embeddable Leaflet map of the [Global University Academy](https://www.globaluniversityacademy.org/): member universities and the teaching locations where courses are delivered.
 
 **Live:** https://devottaenzo.github.io/gua-map/map.html
 
@@ -9,7 +9,7 @@ An embeddable Leaflet map of the [Global University Academy](https://www.globalu
 ```html
 <div style="position:relative;width:100%;aspect-ratio:16/10;min-height:440px">
   <iframe src="https://devottaenzo.github.io/gua-map/map.html"
-          title="Map of Global University Academy partners and teaching locations"
+          title="Map of Global University Academy member universities and teaching locations"
           loading="lazy"
           style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
 </div>
@@ -34,7 +34,7 @@ Everything is at the top of the script in `map.html`:
 - `SITE_COURSES`: courses per teaching location, as `[university, [courses]]`; add ` (planned)` to a course name to tag it
 - `TEACHING`: `[site, "Country · Region", lat, lng]`
 
-Partners from globaluniversityacademy.org/about-us; courses from `GUA_Course_Offerings_Simplified.xlsx`.
+Member universities from globaluniversityacademy.org/about-us; courses from `GUA_Course_Offerings_Simplified.xlsx`.
 
 ## Basemap and licences
 
