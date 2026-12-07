@@ -179,8 +179,7 @@ const COURSES = {
 };
 
 // Courses per teaching location, grouped by university
-const SNHU_BA = ["BA Healthcare Management", "BA Communications", "BA Management (Logistics and Operations)"];
-const SNHU = ["Associate in General Studies", ...SNHU_BA, "AI Certificate"];
+const SNHU = ["Associate in General Studies", "BA Healthcare Management", "BA Communications", "BA Management (Logistics and Operations)", "AI Certificate"];
 const SITE_COURSES = {
   "Azraq": [
     ["University of Geneva", ["Community Health", "Children's Rights in the Middle East", "Coursera for Refugees", "Cultural Heritage", "Education in Fragile Contexts", "English Language Pathway", "Social Media and Communication"]],
@@ -216,9 +215,6 @@ const SITE_COURSES = {
   "Bekaa":     [["Southern New Hampshire University", SNHU]],
   "Akkar":     [["Southern New Hampshire University", SNHU]],
   "Gaziantep": [["Southern New Hampshire University", SNHU]],
-  // Only on the SNHU sheet, which lists the BA programmes
-  "Dzaleka":   [["Southern New Hampshire University", SNHU_BA]],
-  "Arsal":     [["Southern New Hampshire University", SNHU_BA]],
 };
 
 // Teaching locations: [site, country · region, lat, lng]
@@ -228,7 +224,6 @@ const TEACHING = [
   ["Beirut",      "Lebanon · Middle East",          33.8938, 35.5018],
   ["Tripoli",     "Lebanon · Middle East",          34.4367, 35.8497],
   ["Bekaa",       "Lebanon · Middle East",          33.8463, 35.9020],
-  ["Arsal",       "Lebanon · Middle East",          34.1786, 36.4194],
   ["Akkar",       "Lebanon · Middle East",          34.5434, 36.0799],
   ["Gaziantep",   "Turkey · Middle East",           37.0662, 37.3833],
   ["Gaza Strip",  "Occupied Palestinian Territories · Middle East", 31.5017, 34.4668],
@@ -238,7 +233,6 @@ const TEACHING = [
   ["Kampala",     "Uganda · Eastern Africa",         0.3476, 32.5825],
   ["Kigali",      "Rwanda · Eastern Africa",        -1.9441, 30.0619],
   ["Kiziba",      "Rwanda · Eastern Africa",        -2.0900, 29.3500],
-  ["Dzaleka",     "Malawi · Eastern Africa",       -13.6600, 33.8700],
   ["Cape Town",   "South Africa · Southern Africa", -33.9249, 18.4241],
   ["Iridimi",     "Chad · Central Africa",          15.0900, 22.2300],
   ["Niamey",      "Niger · West Africa",            13.5116,  2.1254],
