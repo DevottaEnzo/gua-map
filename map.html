@@ -113,8 +113,8 @@
 <script>
 // Member universities: [name, place, lat, lng, website]
 const MEMBERS = [
-  ["Arizona State University", "Tempe, USA", 33.4242, -111.9281, "https://www.asu.edu"],
-  ["Al Hussein Technical University", "Amman, Jordan", 31.9820, 35.8360, "https://htu.edu.jo/"],
+  ["Arizona State University", "Tempe, USA", 33.4242, -111.9281, "https://edforhumanity.org/"],
+  ["Al Hussein Technical University", "Amman, Jordan", 31.9820, 35.8360, "https://htux.org/"],
   ["Bard College – Hubs for Connected Learning Initiatives", "Annandale-on-Hudson, USA", 42.0207, -73.9086, "https://hubs.bard.edu/"],
   ["German Jordanian University", "Madaba, Jordan", 31.7766, 35.8016, "https://www.gju.edu.jo/"],
   ["Gulu University", "Gulu, Uganda", 2.7837, 32.3006, "https://gu.ac.ug/"],
@@ -124,13 +124,13 @@ const MEMBERS = [
   ["Norwegian University of Life Sciences", "Ås, Norway", 59.6660, 10.7690, "https://www.nmbu.no/en/"],
   ["Paris Sciences & Lettres University", "Paris, France", 48.8418, 2.3448, "https://psl.eu/en"],
   ["SOAS, University of London", "London, UK", 51.5222, -0.1290, "https://www.soas.ac.uk/"],
-  ["Southern New Hampshire University", "Manchester, New Hampshire, USA", 43.0400, -71.4530, "https://www.snhu.edu/"],
+  ["Southern New Hampshire University", "Manchester, New Hampshire, USA", 43.0400, -71.4530, "https://gem.snhu.edu/"],
   ["Stellenbosch University", "Stellenbosch, South Africa", -33.9321, 18.8648, "https://www.su.ac.za/en"],
   ["The Open University", "Milton Keynes, UK", 52.0250, -0.7090, "https://www.open.ac.uk/"],
   ["University of Bergen", "Bergen, Norway", 60.3880, 5.3230, "https://www4.uib.no/en"],
   ["University of Cape Town", "Cape Town, South Africa", -33.9577, 18.4612, "https://www.uct.ac.za/"],
   ["UCLouvain", "Louvain-la-Neuve, Belgium", 50.6680, 4.6118, "https://uclouvain.be/en"],
-  ["University of Geneva", "Geneva, Switzerland", 46.1990, 6.1450, "https://www.unige.ch/en/"],
+  ["University of Geneva", "Geneva, Switzerland", 46.1990, 6.1450, "https://www.unige.ch/inzone/"],
   ["University of Groningen", "Groningen, Netherlands", 53.2194, 6.5630, "https://www.rug.nl/?lang=en"],
   ["University of Hamburg", "Hamburg, Germany", 53.5670, 9.9840, "https://www.uni-hamburg.de/en.html"],
   ["University of Oslo", "Oslo, Norway", 59.9400, 10.7220, "https://www.uio.no/english/index.html"],
@@ -155,10 +155,11 @@ const COURSES = {
     "Mental Health and Psychosocial Support",
   ],
   "Southern New Hampshire University": [
+    "Associate in General Studies",
     "BA Healthcare Management",
     "BA Communications",
-    "BA Management",
-    "BA Operations and Logistics",
+    "BA Management (Logistics and Operations)",
+    "AI Certificate",
     "Introduction to AI",
   ],
   "University of Geneva": [
@@ -168,7 +169,7 @@ const COURSES = {
     "Cultural Heritage",
     "Education in Fragile Contexts",
     "English Language Pathway",
-    "Media and Communication",
+    "Social Media and Communication",
     "DELF Exam Preparation",
     "Project Management (planned)",
   ],
@@ -178,42 +179,46 @@ const COURSES = {
 };
 
 // Courses per teaching location, grouped by university
-const SNHU_BA = ["BA Healthcare Management", "BA Communications", "BA Management", "BA Operations and Logistics"];
+const SNHU_BA = ["BA Healthcare Management", "BA Communications", "BA Management (Logistics and Operations)"];
+const SNHU = ["Associate in General Studies", ...SNHU_BA, "AI Certificate"];
 const SITE_COURSES = {
   "Azraq": [
-    ["University of Geneva", ["Community Health", "Children's Rights in the Middle East", "Coursera for Refugees", "Cultural Heritage", "Education in Fragile Contexts", "English Language Pathway", "Media and Communication"]],
+    ["University of Geneva", ["Community Health", "Children's Rights in the Middle East", "Coursera for Refugees", "Cultural Heritage", "Education in Fragile Contexts", "English Language Pathway", "Social Media and Communication"]],
     ["Al Hussein Technical University", ["Business Technology", "Computing and Informatics", "Engineering"]],
     ["Southern New Hampshire University", ["Introduction to AI"]],
     ["University of Oslo", ["Mental Health and Psychosocial Support"]],
   ],
   "Zaatari": [
-    ["University of Geneva", ["Community Health", "Coursera for Refugees", "Cultural Heritage", "Education in Fragile Contexts", "English Language Pathway", "Media and Communication"]],
+    ["University of Geneva", ["Community Health", "Children's Rights in the Middle East", "Coursera for Refugees", "Cultural Heritage", "Education in Fragile Contexts", "English Language Pathway", "Social Media and Communication"]],
     ["Al Hussein Technical University", ["Business Technology", "Computing and Informatics", "Engineering"]],
     ["University of Oslo", ["Mental Health and Psychosocial Support"]],
   ],
   "Kakuma": [
-    ["Southern New Hampshire University", SNHU_BA],
-    ["University of Geneva", ["Community Health", "Coursera for Refugees", "DELF Exam Preparation", "English Language Pathway", "Media and Communication", "Project Management (planned)"]],
+    ["Southern New Hampshire University", SNHU],
+    ["University of Geneva", ["Community Health", "Coursera for Refugees", "DELF Exam Preparation", "English Language Pathway", "Social Media and Communication", "Project Management (planned)"]],
   ],
   "Kampala": [
     ["University of Geneva", ["Coursera for Refugees", "Community Health (planned)", "English Language Pathway (planned)"]],
   ],
   "Cox's Bazar": [
-    ["University of Geneva", ["Media and Communication", "Community Health (planned)", "Project Management (planned)"]],
+    ["University of Geneva", ["Community Health", "Social Media and Communication", "Project Management (planned)"]],
   ],
+  "Gaza Strip": [["University of Geneva", ["Community Health (planned)"]]],
   "Iridimi":   [["University of Geneva", ["Community Health"]]],
   "Mae Sot":   [["Arizona State University", ["Education in Conflict and Crisis"]]],
-  "Kalobeyei": [["Southern New Hampshire University", SNHU_BA]],
-  "Nairobi":   [["Southern New Hampshire University", SNHU_BA]],
-  "Kigali":    [["Southern New Hampshire University", SNHU_BA]],
-  "Kiziba":    [["Southern New Hampshire University", SNHU_BA]],
+  "Kalobeyei": [["Southern New Hampshire University", SNHU]],
+  "Nairobi":   [["Southern New Hampshire University", SNHU]],
+  "Kigali":    [["Southern New Hampshire University", SNHU]],
+  "Kiziba":    [["Southern New Hampshire University", SNHU]],
+  "Cape Town": [["Southern New Hampshire University", SNHU]],
+  "Beirut":    [["Southern New Hampshire University", SNHU]],
+  "Tripoli":   [["Southern New Hampshire University", SNHU]],
+  "Bekaa":     [["Southern New Hampshire University", SNHU]],
+  "Akkar":     [["Southern New Hampshire University", SNHU]],
+  "Gaziantep": [["Southern New Hampshire University", SNHU]],
+  // Only on the SNHU sheet, which lists the BA programmes
   "Dzaleka":   [["Southern New Hampshire University", SNHU_BA]],
-  "Cape Town": [["Southern New Hampshire University", SNHU_BA]],
-  "Beirut":    [["Southern New Hampshire University", SNHU_BA]],
-  "Tripoli":   [["Southern New Hampshire University", SNHU_BA]],
-  "Bekaa":     [["Southern New Hampshire University", SNHU_BA]],
   "Arsal":     [["Southern New Hampshire University", SNHU_BA]],
-  "Gaziantep": [["Southern New Hampshire University", SNHU_BA]],
 };
 
 // Teaching locations: [site, country · region, lat, lng]
@@ -224,7 +229,9 @@ const TEACHING = [
   ["Tripoli",     "Lebanon · Middle East",          34.4367, 35.8497],
   ["Bekaa",       "Lebanon · Middle East",          33.8463, 35.9020],
   ["Arsal",       "Lebanon · Middle East",          34.1786, 36.4194],
+  ["Akkar",       "Lebanon · Middle East",          34.5434, 36.0799],
   ["Gaziantep",   "Turkey · Middle East",           37.0662, 37.3833],
+  ["Gaza Strip",  "Occupied Palestinian Territories · Middle East", 31.5017, 34.4668],
   ["Kakuma",      "Kenya · Eastern Africa",          3.7300, 34.8500],
   ["Kalobeyei",   "Kenya · Eastern Africa",          3.7800, 34.7300],
   ["Nairobi",     "Kenya · Eastern Africa",         -1.2921, 36.8219],
